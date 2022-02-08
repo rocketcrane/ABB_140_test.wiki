@@ -23,36 +23,48 @@ sudo nano /etc/fstab
 
 sudo mount -a
 
-//CHANGED FROM TUTORIAL!
+//CHANGED FROM ORIGINAL TUTORIAL!
 sudo modprobe g_mass_storage file=/piusb.bin stall=0 ro=0 removable=1
 
 //can try dismount
 sudo modprobe -r g_mass_storage
 
-sudo apt-get update sudo apt-get install samba winbind -y
+sudo apt-get update 
+sudo apt-get install samba winbind -y
 
 sudo nano /etc/samba/smb.conf
 
 //append to end:
-[usb] browseable = yes path = /mnt/usb_share guest ok = yes read only = no create mask = 777
+[usb] 
+browseable = yes 
+path = /mnt/usb_share 
+guest ok = yes 
+read only = no 
+create mask = 777
 
 sudo systemctl restart smbd.service
 
-//THE FOLLOWING SCRIPT DOESN’T SEEM TO WORK (Raspian Bullseye, Pi Zero 2 W)
 sudo pip3 install watchdog
-cd /usr/local/share sudo wget http://rpf.io/usbzw -O usbshare.py sudo chmod +x usbshare.py
+cd /usr/local/share sudo wget http://rpf.io/usbzw -O usbshare.py 
+sudo chmod +x usbshare.py
+
 cd /etc/systemd/system
  sudo nano usbshare.service
 
 //append to end:
 [Unit] Description=USB Share Watchdog
-[Service] Type=simple ExecStart=/usr/bin/python /usr/local/share/usbshare.py Restart=always
-[Install] WantedBy=multi-user.target
+[Service] 
+Type=simple 
+ExecStart=/usr/bin/python /usr/local/share/usbshare.py
+ Restart=always
+[Install]
+ WantedBy=multi-user.target
 
-sudo systemctl daemon-reload sudo systemctl enable usbshare.service sudo systemctl start usbshare.service
-//END NON-WORKING SCRIPT
+sudo systemctl daemon-reload 
+sudo systemctl enable usbshare.service
+ sudo systemctl start usbshare.service
 
-//my own additions to tutorial
+//additions to tutorial
  sudo nano /etc/rc.local
 
 //append before “exit 0”:
@@ -95,7 +107,7 @@ create mask = 777
 
 sudo systemctl restart smbd.service
 
-//just in case script works, modify it
+//modify service script
 cd /usr/local/share
 
 sudo nano usbshare.py 
@@ -104,8 +116,7 @@ sudo nano usbshare.py
 CMD_MOUNT = "modprobe g_mass_storage file=/piflop.bin stall=0 ro=0 removable=1"
 WATCH_PATH = "/mnt/floppy"
 
-sudo systemctl daemon-reload sudo systemctl enable usbshare.service sudo systemctl start usbshare.service
-
-sudo modprobe -r g_mass_storage
-sudo modprobe g_mass_storage file=/piflop.bin stall=0 ro=0 removable=1
+sudo systemctl daemon-reload
+ sudo systemctl enable usbshare.service 
+sudo systemctl start usbshare.service
 ```
