@@ -1,6 +1,6 @@
-see https://magpi.raspberrypi.com/articles/pi-zero-w-smart-usb-flash-drive
+adapted from https://magpi.raspberrypi.com/articles/pi-zero-w-smart-usb-flash-drive
 
-```bash
+```
 sudo nano /boot/config.txt
 
 //append to end:
