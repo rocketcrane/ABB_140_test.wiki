@@ -1,6 +1,6 @@
 see https://magpi.raspberrypi.com/articles/pi-zero-w-smart-usb-flash-drive
 
-`
+```
 sudo nano /boot/config.txt
 
 //append to end:
@@ -108,4 +108,4 @@ sudo systemctl daemon-reload sudo systemctl enable usbshare.service sudo sys
 
 sudo modprobe -r g_mass_storage
 sudo modprobe g_mass_storage file=/piflop.bin stall=0 ro=0 removable=1
-'
+```
